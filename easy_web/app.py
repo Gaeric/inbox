@@ -142,6 +142,7 @@ def create_record():
     data = request.get_json(silent=True) or {}
 
     step = (data.get("step") or "").strip().upper()
+    preset_choice = (data.get("preset_choice") or "").strip()
     item = (data.get("item") or "").strip()
     detail = (data.get("detail") or "").strip()
     happened_at_raw = (data.get("happened_at") or "").strip()
@@ -162,6 +163,7 @@ def create_record():
     record = {
         "id": str(uuid.uuid4()),
         "step": step,
+        "preset_choice": preset_choice,
         "item": item,
         "detail": detail,
         "created_at": happened_at.isoformat(timespec="seconds"),

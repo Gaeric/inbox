@@ -1,21 +1,25 @@
 const STEP_META = {
   E: {
     display: "E 步骤",
+    options: ["瓶奶", "母乳", "流食", "固体食物"],
     itemPlaceholder: "请输入本次 E 的细则标题",
     detailPlaceholder: "补充本次 E 的详细说明、结果或备注...",
   },
   A: {
     display: "A 步骤",
+    options: ["锻炼", "外出", "发呆"],
     itemPlaceholder: "请输入本次 A 的细则标题",
     detailPlaceholder: "补充本次 A 的详细说明、结果或备注...",
   },
   S: {
     display: "S 步骤",
+    options: ["小睡", "长睡"],
     itemPlaceholder: "请输入本次 S 的细则标题",
     detailPlaceholder: "补充本次 S 的详细说明、结果或备注...",
   },
   Y: {
     display: "Y 步骤",
+    options: [],
     itemPlaceholder: "请输入本次 Y 的细则标题",
     detailPlaceholder: "补充本次 Y 的详细说明、结果或备注...",
   },
@@ -44,6 +48,9 @@ const recordForm = document.getElementById("recordForm");
 
 const stepInput = document.getElementById("stepInput");
 const stepLabel = document.getElementById("stepLabel");
+const presetChoiceInput = document.getElementById("presetChoiceInput");
+const presetOptions = document.getElementById("presetOptions");
+const presetHint = document.getElementById("presetHint");
 const itemInput = document.getElementById("itemInput");
 const detailInput = document.getElementById("detailInput");
 const happenedAtInput = document.getElementById("happenedAtInput");
@@ -149,23 +156,60 @@ function setSuggestedQuadrant(step) {
   });
 }
 
+function clearPresetSelection() {
+  presetChoiceInput.value = "";
+  document.querySelectorAll(".preset-option").forEach((btn) => {
+    btn.classList.remove("active");
+  });
+}
+function selectPresetOption(value) {
+  presetChoiceInput.value = value;
+  itemInput.value = value;
+  document.querySelectorAll(".preset-option").forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.value === value);
+  });
+}
+function renderPresetOptions(step) {
+  const meta = STEP_META[step] || STEP_META.E;
+  const options = meta.options || [];
+  presetOptions.innerHTML = "";
+  presetHint.textContent = "";
+  if (!options.length) {
+    presetHint.textContent = "这个步骤当前没有预设选项，请直接手动输入。";
+    return;
+  }
+  presetHint.textContent =
+    "点选一个预设项可自动填入下方“细则标题”，也可以继续手动修改。";
+  options.forEach((value) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "preset-option";
+    btn.dataset.value = value;
+    btn.textContent = value;
+    btn.addEventListener("click", () => {
+      selectPresetOption(value);
+    });
+    presetOptions.appendChild(btn);
+  });
+}
+
 // ------------------------
 // 弹窗逻辑
 // ------------------------
-
 function openRecordModal(step) {
   const meta = STEP_META[step] || STEP_META.E;
-
   stepInput.value = step;
   stepLabel.value = meta.display;
   modalTitle.textContent = `记录 ${step} 步骤`;
+  presetChoiceInput.value = "";
+  itemInput.value = "";
+  detailInput.value = "";
   itemInput.placeholder = meta.itemPlaceholder;
   detailInput.placeholder = meta.detailPlaceholder;
   happenedAtInput.value = nowDateTimeLocalStr();
-
+  renderPresetOptions(step);
   recordModal.classList.remove("hidden");
   setDialOpen(false);
-
   setTimeout(() => {
     itemInput.focus();
   }, 50);
@@ -272,6 +316,7 @@ async function submitRecord(event) {
 
   const payload = {
     step: stepInput.value.trim(),
+    preset_choice: presetChoiceInput.value.trim(),
     item: itemInput.value.trim(),
     detail: detailInput.value.trim(),
     happened_at: happenedAtInput.value.trim(),
@@ -313,6 +358,13 @@ async function submitRecord(event) {
 // ------------------------
 // 事件绑定
 // ------------------------
+itemInput.addEventListener("input", () => {
+  const selected = presetChoiceInput.value.trim();
+  const current = itemInput.value.trim();
+  if (selected && current !== selected) {
+    clearPresetSelection();
+  }
+});
 
 dial.addEventListener("click", () => {
   toggleDial();

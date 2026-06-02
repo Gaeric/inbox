@@ -564,3 +564,41 @@ textarea {
         border-radius: 24px;
     }
 }
+.preset-block {
+    display: grid;
+    gap: 8px;
+}
+.preset-block-title {
+    font-size: 0.95rem;
+    color: #334155;
+    font-weight: 600;
+}
+.preset-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.preset-option {
+    border: 1px solid var(--border);
+    background: #fff;
+    color: #334155;
+    padding: 9px 14px;
+    border-radius: 999px;
+    font-weight: 700;
+    transition: all 0.15s ease;
+}
+.preset-option:hover {
+    border-color: #94a3b8;
+    background: #f8fafc;
+}
+.preset-option.active {
+    background: #111827;
+    color: #fff;
+    border-color: #111827;
+}
+.preset-hint {
+    font-size: 0.86rem;
+    color: var(--muted);
+    line-height: 1.5;
+    min-height: 1.4em;
+}

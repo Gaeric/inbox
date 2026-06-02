@@ -80,45 +80,73 @@
                 <button id="closeModalBtn" class="icon-btn" type="button">×</button>
             </div>
 
+            <!-- <form id="recordForm" class="record-form">
+                 <input type="hidden" id="stepInput" name="step" />
+
+                 <label>
+                 步骤
+                 <input type="text" id="stepLabel" readonly />
+                 </label>
+
+                 <label>
+                 细则标题
+                 <input
+                 type="text"
+                 id="itemInput"
+                 name="item"
+                 maxlength="60"
+                 required
+                 placeholder="请输入这一条记录的标题"
+                 />
+                 </label> -->
+
             <form id="recordForm" class="record-form">
                 <input type="hidden" id="stepInput" name="step" />
+                <input type="hidden" id="presetChoiceInput" name="preset_choice" />
 
                 <label>
                     步骤
                     <input type="text" id="stepLabel" readonly />
-                </label>
+                    </label>
 
-                <label>
-                    细则标题
-                    <input
-                        type="text"
-                        id="itemInput"
-                        name="item"
-                        maxlength="60"
-                        required
-                        placeholder="请输入这一条记录的标题"
-                    />
-                </label>
+                    <div class="preset-block">
+                        <div class="preset-block-title">预设选项</div>
+                        <div id="presetOptions" class="preset-options"></div>
+                        <div id="presetHint" class="preset-hint"></div>
+                        </div>
 
-                <label>
-                    详细说明
-                    <textarea
-                        id="detailInput"
-                        name="detail"
-                        rows="4"
-                        placeholder="可填写补充说明、结果、备注等"
-                    ></textarea>
-                </label>
+                        <label>
+                            细则标题
+                            <input
+                              type="text"
+                              id="itemInput"
+                              name="item"
+                              maxlength="60"
+                              required
+                              placeholder="请输入这一条记录的标题"
+                            />
+                        </label>
 
-                <label>
-                    记录时间
-                    <input type="datetime-local" id="happenedAtInput" name="happened_at" />
-                </label>
 
-                <div class="modal-actions">
-                    <button id="cancelBtn" class="ghost-btn" type="button">取消</button>
-                    <button class="primary-btn" type="submit">确认记录</button>
-                </div>
+                        <label>
+                            详细说明
+                            <textarea
+                              id="detailInput"
+                              name="detail"
+                              rows="4"
+                              placeholder="可填写补充说明、结果、备注等"
+                            ></textarea>
+                        </label>
+
+                        <label>
+                            记录时间
+                            <input type="datetime-local" id="happenedAtInput" name="happened_at" />
+                        </label>
+
+                        <div class="modal-actions">
+                            <button id="cancelBtn" class="ghost-btn" type="button">取消</button>
+                            <button class="primary-btn" type="submit">确认记录</button>
+                        </div>
             </form>
         </div>
     </div>
